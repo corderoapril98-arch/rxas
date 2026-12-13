@@ -1,0 +1,21 @@
+name: rXmas
+main: me.rxmas.RXmas
+version: ${project.version}
+api-version: '1.20'
+author: rXmas
+description: Christmas candy, gifts and a 3-slot shop.
+softdepend: [PlaceholderAPI]
+
+commands:
+  xmas:
+    description: Main rXmas command
+    usage: /xmas <shop|candies|give|take|set|spawngift|reload>
+    aliases: [rxmas]
+
+permissions:
+  rxmas.shop:
+    description: Open the Xmas shop
+    default: true
+  rxmas.admin:
+    description: Manage rXmas (add shop items, give candies, etc.)
+    default: op

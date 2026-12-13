@@ -1,0 +1,54 @@
+# rXmas config. Use & colour codes.
+prefix: "&c[&arXmas&c] &r"
+candy-name: "&dCandy"
+
+rewards:
+  player-kill:
+    min: 3
+    max: 6
+  mob-kill:
+    enabled: false
+    min: 1
+    max: 2
+  # Same killer + same victim can't give candies again for this many seconds (anti farm)
+  same-victim-cooldown-seconds: 60
+
+gifts:
+  enabled: true
+  # Worlds where gifts spawn near players. Add your worlds here.
+  worlds:
+    - world
+    - world_the_end
+  material: RED_SHULKER_BOX
+  spawn-interval-seconds: 60
+  spawn-chance: 0.6
+  radius-min: 15
+  radius-max: 50
+  lifetime-seconds: 300
+  max-per-world: 20
+  reward:
+    min: 5
+    max: 15
+
+shop:
+  title: "&c&lXmas &a&lShop"
+
+messages:
+  no-permission: "&cYou don't have permission."
+  players-only: "&cOnly players can use this."
+  unknown-player: "&cThat player is not online."
+  invalid-number: "&cInvalid number."
+  kill-reward: "&7You got &d{amount} &7{candy} &7for killing &c{victim}&7! &8(Total: {total})"
+  gift-reward: "&aYou found a gift! &7+&d{amount} &7{candy} &8(Total: {total})"
+  gift-spawned: "&aGift spawned."
+  balance: "&7You have &d{total} &7{candy}&7."
+  balance-other: "&7{player} has &d{total} &7{candy}&7."
+  shop-added: "&aAdded item to shop slot &e{slot} &afor &d{price} &acandies."
+  shop-full: "&cThe shop is full (3/3). Use &e/xmas shop removeslot <1-3>&c first."
+  shop-empty-hand: "&cHold an item in your main hand."
+  shop-removed: "&aRemoved shop slot &e{slot}&a."
+  shop-slot-empty: "&cThat slot is already empty."
+  shop-bought: "&aBought for &d{price} &7{candy}&a. &8(Left: {total})"
+  shop-not-enough: "&cYou need &d{price} &7{candy} &cbut only have &d{total}&c."
+  admin-changed: "&aDone. {player} now has &d{total} &acandies."
+  reloaded: "&aConfig reloaded."
