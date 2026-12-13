@@ -100,11 +100,29 @@ public class GiftManager implements Listener {
         gifts.add(loc);
 
         Location fx = loc.clone().add(0.5, 0.7, 0.5);
-        block.getWorld().spawnParticle(Particle.HAPPY_VILLAGER, fx, 15, 0.3, 0.3, 0.3, 0);
+        particle(fx, "HAPPY_VILLAGER", "VILLAGER_HAPPY", 15, 0.3, 0);
 
         long life = plugin.getConfig().getLong("gifts.lifetime-seconds", 300) * 20L;
         Bukkit.getScheduler().runTaskLater(plugin, () -> remove(loc), life);
         return true;
+    }
+
+    /** Version-safe particle spawn (names changed in 1.20.5). */
+    private void particle(Location loc, String modern, String legacy, int count, double offset, double extra) {
+        try {
+            Particle p = null;
+            for (String n : new String[]{modern, legacy}) {
+                try {
+                    p = Particle.valueOf(n);
+                    break;
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+            if (p != null && loc.getWorld() != null) {
+                loc.getWorld().spawnParticle(p, loc, count, offset, offset, offset, extra);
+            }
+        } catch (Throwable ignored) {
+        }
     }
 
     private void remove(Location loc) {
@@ -128,7 +146,7 @@ public class GiftManager implements Listener {
 
         plugin.msg(p, "gift-reward", "amount", String.valueOf(amount), "total", String.valueOf(total));
         p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1.3f);
-        b.getWorld().spawnParticle(Particle.TOTEM_OF_UNDYING, b.getLocation().add(0.5, 0.7, 0.5), 25, 0.3, 0.3, 0.3, 0.2);
+        particle(b.getLocation().add(0.5, 0.7, 0.5), "TOTEM_OF_UNDYING", "TOTEM", 25, 0.3, 0.2);
         remove(b.getLocation());
     }
 
